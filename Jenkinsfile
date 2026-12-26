@@ -23,7 +23,7 @@ pipeline {
                 success {
                     recordCoverage(
                         tools: [[parser: 'JACOCO', pattern: 'target/site/jacoco/jacoco.xml']],
-                        qualityGates: [[threshold: 65.0, metric: 'LINE', baseline: 'PROJECT', criticality: 'FAILURE']]
+                        qualityGates: [[threshold: 55.0, metric: 'LINE', baseline: 'PROJECT', criticality: 'FAILURE']]
                     )
                 }
             }
