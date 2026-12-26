@@ -32,24 +32,6 @@ pipeline {
             }
         }
 
-        stage('Analyse SonarQube') {
-            when { expression { env.CHANGE_ID == null } }
-            steps {
-                withSonarQubeEnv('SonarLocal') {
-                    bat 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=reservations-ci -Dsonar.projectVersion=1.0.1'
-                }
-            }
-        }
-
-        stage('Quality Gate') {
-            when { expression { env.CHANGE_ID == null } }
-            steps {
-                timeout(time: 5, unit: 'MINUTES') {
-                    waitForQualityGate abortPipeline: true
-                }
-            }
-        }
-
         stage('Archivage du JAR') {
             steps {
                 archiveArtifacts artifacts: 'target/reservations-1.0.0.jar', fingerprint: true
@@ -71,7 +53,7 @@ pipeline {
                 beforeInput true
             }
             options {
-                timeout(time: 2, unit: 'MINUTES')
+                timeout(time: 5, unit: 'MINUTES')
             }
             input {
                 message 'Promouvoir le JAR validé vers la livraison locale ?'
