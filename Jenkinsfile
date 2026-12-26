@@ -12,7 +12,7 @@ pipeline {
         }
 
         stage('Tests multi-JDK') {
-            parallel {
+            stages {
 
                 stage('JDK 17') {
                     tools { jdk 'JDK17' }
