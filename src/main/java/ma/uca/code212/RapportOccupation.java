@@ -1,6 +1,7 @@
 package ma.uca.code212;
 
 import java.time.Duration;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,10 +11,15 @@ public final class RapportOccupation {
     private RapportOccupation() {
     }
 
+    private static long dureeMinutes(Reservation r) {
+        ZoneId zone = ZoneId.of("Africa/Casablanca");
+        return Duration.between(r.debut().atZone(zone), r.fin().atZone(zone)).toMinutes();
+    }
+
     public static Map<String, Long> minutesParMateriel(List<Reservation> reservations) {
         Map<String, Long> resultat = new HashMap<>();
         for (Reservation r : reservations) {
-            long minutes = Duration.between(r.debut(), r.fin()).toMinutes();
+            long minutes = dureeMinutes(r);
             resultat.merge(r.materiel(), minutes, Long::sum);
         }
         return resultat;
@@ -35,7 +41,7 @@ public final class RapportOccupation {
     public static long totalMinutes(List<Reservation> reservations) {
         long total = 0;
         for (Reservation r : reservations) {
-            total += Duration.between(r.debut(), r.fin()).toMinutes();
+            total += dureeMinutes(r);
         }
         return total;
     }
@@ -44,7 +50,7 @@ public final class RapportOccupation {
         long total = 0;
         for (Reservation r : reservations) {
             if (r.materiel().equals(code)) {
-                total += Duration.between(r.debut(), r.fin()).toMinutes();
+                total += dureeMinutes(r);
             }
         }
         return total;
