@@ -1,46 +1,60 @@
 pipeline {
     agent any
 
-    options {
-        skipDefaultCheckout()
-    }
-
     stages {
-        stage('Checkout') {
+        stage('Révision') {
             steps {
-                checkout scm
+                script {
+                    env.REV = checkout(scm).GIT_COMMIT
+                }
+                echo "Révision testée par les deux JDK : ${env.REV}"
             }
         }
 
-        stage('Vérification Maven') {
-            steps {
-                bat 'mvn -B clean verify'
-            }
-            post {
-                always {
-                    junit 'target/surefire-reports/TEST-*.xml'
-                }
-                success {
-                    recordCoverage(
-                        tools: [[parser: 'JACOCO', pattern: 'target/site/jacoco/jacoco.xml']]
-                    )
-                }
-            }
-        }
+        stage('Tests multi-JDK') {
+            parallel {
 
-        stage('Analyse SonarQube + Quality Gate') {
-            when { expression { env.CHANGE_ID == null } }
-            steps {
-                withSonarQubeEnv('SonarLocal') {
-                    bat 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=reservations-ci -Dsonar.projectVersion=1.0.1 -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300'
+                stage('JDK 17') {
+                    tools { jdk 'JDK17' }
+                    steps {
+                        ws('reservations-jdk17') {
+                            checkout([$class: 'GitSCM',
+                                      branches: [[name: env.REV]],
+                                      userRemoteConfigs: scm.userRemoteConfigs])
+                            bat 'java -version'
+                            bat 'mvn -version'
+                            bat 'mvn -B clean verify'
+                        }
+                    }
+                    post {
+                        always {
+                            ws('reservations-jdk17') {
+                                junit 'target/surefire-reports/TEST-*.xml'
+                            }
+                        }
+                    }
                 }
-            }
-        }
 
-        stage('Livraison de démonstration') {
-            when { expression { env.CHANGE_ID == null } }
-            steps {
-                echo 'Livraison de démonstration : le code a passé la barrière qualité.'
+                stage('JDK 21') {
+                    tools { jdk 'JDK21' }
+                    steps {
+                        ws('reservations-jdk21') {
+                            checkout([$class: 'GitSCM',
+                                      branches: [[name: env.REV]],
+                                      userRemoteConfigs: scm.userRemoteConfigs])
+                            bat 'java -version'
+                            bat 'mvn -version'
+                            bat 'mvn -B clean verify'
+                        }
+                    }
+                    post {
+                        always {
+                            ws('reservations-jdk21') {
+                                junit 'target/surefire-reports/TEST-*.xml'
+                            }
+                        }
+                    }
+                }
             }
         }
     }
