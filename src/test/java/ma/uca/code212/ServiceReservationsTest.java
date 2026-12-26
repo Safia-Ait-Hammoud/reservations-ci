@@ -78,4 +78,39 @@ class ServiceReservationsTest {
     void listerParMaterielPeutRetournerUneListeVide() {
         assertTrue(service.listerParMateriel("CAM-01").isEmpty());
     }
+
+    private java.util.List<Reservation> toutesLesReservations() {
+        var liste = new java.util.ArrayList<Reservation>();
+        liste.addAll(service.listerParMateriel("CAM-01"));
+        liste.addAll(service.listerParMateriel("VR-01"));
+        return liste;
+    }
+
+    @Test
+    void rapportOccupationCalculeLesMinutes() {
+        service.reserver("CAM-01", "A", debut, debut.plusHours(1));
+        service.reserver("CAM-01", "B", debut.plusHours(2), debut.plusHours(3));
+        service.reserver("VR-01", "C", debut, debut.plusMinutes(30));
+        var liste = toutesLesReservations();
+
+        assertEquals(150, RapportOccupation.totalMinutes(liste));
+        assertEquals(120L, RapportOccupation.minutesParMateriel(liste).get("CAM-01"));
+        assertEquals(120, RapportOccupation.minutesPour(liste, "CAM-01"));
+        assertEquals(0, RapportOccupation.minutesPour(liste, "3D-01"));
+        assertEquals("CAM-01", RapportOccupation.materielLePlusUtilise(liste));
+        assertEquals(50.0, RapportOccupation.moyenneMinutes(liste));
+        assertTrue(RapportOccupation.estSurcharge(liste, 100));
+        assertFalse(RapportOccupation.estSurcharge(liste, 200));
+        assertTrue(RapportOccupation.resume(liste).contains("3 reservation(s)"));
+    }
+
+    @Test
+    void rapportOccupationGereLaListeVide() {
+        var vide = new java.util.ArrayList<Reservation>();
+
+        assertEquals(0.0, RapportOccupation.moyenneMinutes(vide));
+        assertFalse(RapportOccupation.estSurcharge(vide, 0));
+        assertEquals("Aucune reservation", RapportOccupation.resume(vide));
+        assertNull(RapportOccupation.materielLePlusUtilise(vide));
+    }
 }
