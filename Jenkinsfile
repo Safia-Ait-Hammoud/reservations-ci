@@ -6,7 +6,8 @@ pipeline {
     }
 
     environment {
-        APP_PORT = '8091'
+            APP_PORT = '8091'
+            PATH = "C:\\Windows\\System32\\WindowsPowerShell\\v1.0;${env.PATH}"
     }
 
     stages {
