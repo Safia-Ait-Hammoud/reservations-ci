@@ -1,0 +1,7 @@
+[livraison] Mode : SIMULATION-SANS-DOCKER
+[livraison] Image publiee : registre-simule/code212-projets@sha256:a778db41d5324fad8189cf3c7bf2b23af59fe6aec3eda7e7c6d1f124ccd4c474
+[livraison] Digest : sha256:a778db41d5324fad8189cf3c7bf2b23af59fe6aec3eda7e7c6d1f124ccd4c474
+[livraison] SBOM : target\sbom-jar.json (JAR : dependances Maven d'execution uniquement, hors systeme de l'image)
+[livraison] Provenance signee : target\livraison\provenance.json
+[livraison] Mode : SIMULATION-SANS-DOCKER
+[livraison] ACCEPTE : sha256:a778db41d5324fad8189cf3c7bf2b23af59fe6aec3eda7e7c6d1f124ccd4c474 correspond au commit e0ae1532ca245352e9090e0537ea8db426fb287a et au build 1

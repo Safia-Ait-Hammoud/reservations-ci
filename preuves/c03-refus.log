@@ -1,0 +1,4 @@
+[livraison] Mode : SIMULATION-SANS-DOCKER
+[livraison] Image differente soumise : sha256:a108d60080401686318c7817413266cc5a11935ba7ed2f729eeb15f24db52840
+[livraison] REFUS : digest different. Attendu sha256:a778db41d5324fad8189cf3c7bf2b23af59fe6aec3eda7e7c6d1f124ccd4c474, recu sha256:a108d60080401686318c7817413266cc5a11935ba7ed2f729eeb15f24db52840
+[livraison] Promotion bloquee.

@@ -1,0 +1,97 @@
+{
+  "consumer": {
+    "name": "plateforme-projets"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "ma.uca.code212.ContratConsommateurTest.litLeResultatDuBuild(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "une demande du resultat du build 42",
+      "key": "ff494dad",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "le build 42 a reussi"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/builds/42"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "buildNumber": 42,
+            "commit": "2222222222222222222222222222222222222222",
+            "passed": true
+          },
+          "contentType": "application/json; charset=UTF-8",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json; charset=UTF-8"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.buildNumber": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.commit": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "[0-9a-f]{40}"
+                }
+              ]
+            },
+            "$.passed": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;\\s?charset=[\\w\\-]+)?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.21"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "fournisseur-build"
+  }
+}

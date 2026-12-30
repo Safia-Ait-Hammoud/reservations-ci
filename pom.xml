@@ -1,8 +1,6 @@
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>ma.uca.code212</groupId>
@@ -17,11 +15,19 @@
         <postgresql.version>42.7.7</postgresql.version>
         <flyway.version>11.8.2</flyway.version>
         <testcontainers.version>1.21.4</testcontainers.version>
+        <pact.version>4.6.21</pact.version>
+        <jackson.version>2.19.2</jackson.version>
 
         <!-- auto, docker (Testcontainers) ou sans-docker (PostgreSQL embarqué). -->
         <infra>auto</infra>
-        <!-- true pour charger la migration volontairement défectueuse. -->
+        <!-- Scénarios d'échec volontaires pour les démonstrations. -->
         <demo.migration.cassee>false</demo.migration.cassee>
+        <demo.pact.sans.commit>false</demo.pact.sans.commit>
+
+        <!-- Sélection des suites, utilisée par le Jenkinsfile. -->
+        <suite.exclus>pact-provider</suite.exclus>
+        <skip.suite>false</skip.suite>
+        <skip.provider>false</skip.provider>
     </properties>
 
     <dependencyManagement>
@@ -37,60 +43,47 @@
     </dependencyManagement>
 
     <dependencies>
-
-        <!-- Existing JUnit -->
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-
-        <!-- PostgreSQL JDBC Driver -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>${postgresql.version}</version>
             <scope>runtime</scope>
         </dependency>
-
-        <!-- Flyway Migration Engine -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
             <version>${flyway.version}</version>
         </dependency>
-
-        <!-- Flyway PostgreSQL Support -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
             <version>${flyway.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
 
-        <!-- Testcontainers PostgreSQL -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>postgresql</artifactId>
             <version>${testcontainers.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <!-- Testcontainers JUnit 5 Integration -->
-        <dependency>
-            <groupId>org.testcontainers</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${testcontainers.version}</version>
-            <scope>test</scope>
-        </dependency>
-
-        <!-- PostgreSQL embarqué pour les postes sans Docker -->
         <dependency>
             <groupId>io.zonky.test</groupId>
             <artifactId>embedded-postgres</artifactId>
             <version>2.1.0</version>
             <scope>test</scope>
             <exclusions>
+                <!-- Seuls les binaires Windows et Linux amd64 sont conservés. -->
                 <exclusion>
                     <groupId>io.zonky.test.postgres</groupId>
                     <artifactId>embedded-postgres-binaries-darwin-amd64</artifactId>
@@ -101,18 +94,27 @@
                 </exclusion>
             </exclusions>
         </dependency>
-
+        <dependency>
+            <groupId>au.com.dius.pact.consumer</groupId>
+            <artifactId>junit5</artifactId>
+            <version>${pact.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>au.com.dius.pact.provider</groupId>
+            <artifactId>junit5</artifactId>
+            <version>${pact.version}</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
         <plugins>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
             </plugin>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -122,10 +124,32 @@
                     <systemPropertyVariables>
                         <infra>${infra}</infra>
                         <demo.migration.cassee>${demo.migration.cassee}</demo.migration.cassee>
+                        <demo.pact.sans.commit>${demo.pact.sans.commit}</demo.pact.sans.commit>
+                        <pact.rootDir>${project.build.directory}/pacts</pact.rootDir>
+                        <pact_do_not_track>true</pact_do_not_track>
                     </systemPropertyVariables>
                 </configuration>
+                <executions>
+                    <!-- 1. Tests métier, persistance et génération du contrat Pact. -->
+                    <execution>
+                        <id>default-test</id>
+                        <configuration>
+                            <excludedGroups>${suite.exclus}</excludedGroups>
+                            <skipTests>${skip.suite}</skipTests>
+                        </configuration>
+                    </execution>
+                    <!-- 2. Vérification du contrat généré, côté fournisseur. -->
+                    <execution>
+                        <id>pact-provider</id>
+                        <phase>test</phase>
+                        <goals><goal>test</goal></goals>
+                        <configuration>
+                            <groups>pact-provider</groups>
+                            <skipTests>${skip.provider}</skipTests>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
-
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
@@ -134,11 +158,45 @@
                     <archive>
                         <manifest>
                             <mainClass>ma.uca.code212.Application</mainClass>
+                            <addClasspath>true</addClasspath>
+                            <classpathPrefix>lib/</classpathPrefix>
                         </manifest>
                     </archive>
                 </configuration>
             </plugin>
-
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.8.1</version>
+                <executions>
+                    <execution>
+                        <id>copier-dependances</id>
+                        <phase>package</phase>
+                        <goals><goal>copy-dependencies</goal></goals>
+                        <configuration>
+                            <includeScope>runtime</includeScope>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- SBOM limité aux dépendances d'exécution du JAR. -->
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>2.9.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals><goal>makeBom</goal></goals>
+                        <configuration>
+                            <outputFormat>json</outputFormat>
+                            <outputName>sbom-jar</outputName>
+                            <includeTestScope>false</includeTestScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -146,21 +204,15 @@
                 <executions>
                     <execution>
                         <id>prepare-agent</id>
-                        <goals>
-                            <goal>prepare-agent</goal>
-                        </goals>
+                        <goals><goal>prepare-agent</goal></goals>
                     </execution>
                     <execution>
                         <id>report</id>
                         <phase>verify</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
+                        <goals><goal>report</goal></goals>
                     </execution>
                 </executions>
             </plugin>
-
         </plugins>
     </build>
-
 </project>

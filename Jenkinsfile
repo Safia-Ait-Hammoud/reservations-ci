@@ -7,6 +7,10 @@ def lancer(String commande) {
     }
 }
 
+def livraison(String action) {
+    lancer("java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Livraison ${action} ${params.INFRA} ${env.GIT_COMMIT} ${env.BUILD_NUMBER}")
+}
+
 pipeline {
     agent any
 
@@ -16,9 +20,11 @@ pipeline {
 
     parameters {
         choice(name: 'INFRA', choices: ['auto', 'docker', 'sans-docker'],
-               description: 'docker : Testcontainers. sans-docker : PostgreSQL embarque. auto : docker si disponible.')
-        choice(name: 'SCENARIO', choices: ['normal', 'migration-cassee'],
-               description: 'migration-cassee doit echouer avant la livraison.')
+               description: 'docker : Testcontainers et registre OCI. sans-docker : PostgreSQL embarque et registre simule. auto : docker si disponible.')
+        choice(name: 'SCENARIO', choices: ['normal', 'migration-cassee', 'pact-sans-commit', 'image-differente'],
+               description: 'Scenario de demonstration. Les trois derniers doivent echouer.')
+        // Jenkins transmet automatiquement ce paramètre comme variable d'environnement REGISTRE.
+        string(name: 'REGISTRE', defaultValue: 'localhost:5000', description: 'Registre OCI (mode docker)')
     }
 
     stages {
@@ -26,7 +32,7 @@ pipeline {
             steps {
                 script {
                     def cassee = params.SCENARIO == 'migration-cassee'
-                    lancer("mvn -B clean verify \"-Dinfra=${params.INFRA}\" \"-Ddemo.migration.cassee=${cassee}\"")
+                    lancer("mvn -B clean test \"-Dinfra=${params.INFRA}\" \"-Ddemo.migration.cassee=${cassee}\" \"-Dsuite.exclus=pact-consumer,pact-provider\" -Dskip.provider=true")
                 }
             }
             post {
@@ -36,17 +42,74 @@ pipeline {
             }
         }
 
-        stage('Livraison') {
+        stage('Pact : generation du contrat') {
             steps {
-                archiveArtifacts artifacts: 'target/reservations-1.0.0.jar', fingerprint: true
-                echo "LIVRAISON AUTORISEE pour le commit ${env.GIT_COMMIT}, build ${env.BUILD_NUMBER}."
+                script {
+                    lancer('mvn -B test -Dtest=ContratConsommateurTest -Dskip.provider=true')
+                }
+                archiveArtifacts artifacts: 'target/pacts/*.json'
+            }
+            post {
+                always {
+                    junit 'target/surefire-reports/TEST-*ContratConsommateurTest.xml'
+                }
+            }
+        }
+
+        stage('Pact : verification fournisseur') {
+            steps {
+                script {
+                    def sansCommit = params.SCENARIO == 'pact-sans-commit'
+                    lancer("mvn -B test -Dskip.suite=true \"-Ddemo.pact.sans.commit=${sansCommit}\"")
+                }
+            }
+            post {
+                always {
+                    junit 'target/surefire-reports/TEST-*ContratFournisseurTest.xml'
+                }
+                failure {
+                    echo 'PROMOTION BLOQUEE : le contrat Pact est rompu.'
+                }
+            }
+        }
+
+        stage('Paquet et SBOM') {
+            steps {
+                script {
+                    // Les tests ont déjà tourné dans les étapes précédentes.
+                    lancer('mvn -B package -Dskip.suite=true -Dskip.provider=true')
+                }
+                archiveArtifacts artifacts: 'target/reservations-1.0.0.jar,target/sbom-jar.json', fingerprint: true
+            }
+        }
+
+        stage('Publication et provenance') {
+            steps {
+                script {
+                    livraison('publier')
+                }
+                archiveArtifacts artifacts: 'target/livraison/provenance.json'
+            }
+        }
+
+        stage('Controle du digest') {
+            steps {
+                script {
+                    livraison(params.SCENARIO == 'image-differente' ? 'verifier-autre-image' : 'verifier')
+                }
+            }
+        }
+
+        stage('Promotion') {
+            steps {
+                echo "PROMOTION AUTORISEE pour le commit ${env.GIT_COMMIT}, build ${env.BUILD_NUMBER}."
             }
         }
     }
 
     post {
         failure {
-            echo "Build en echec (scenario ${params.SCENARIO}) : la livraison n'a pas eu lieu."
+            echo "Build en echec (scenario ${params.SCENARIO}) : la promotion n'a pas eu lieu."
         }
     }
 }

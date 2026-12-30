@@ -1,0 +1,12 @@
+{
+  "provenance" : {
+    "mode" : "SIMULATION-SANS-DOCKER",
+    "image" : "registre-simule/code212-projets",
+    "commit" : "e0ae1532ca245352e9090e0537ea8db426fb287a",
+    "buildNumber" : 1,
+    "digest" : "sha256:a778db41d5324fad8189cf3c7bf2b23af59fe6aec3eda7e7c6d1f124ccd4c474",
+    "sbomSha256" : "sha256:8d1e84821aea680061f68760c779f1420fe14fa0baa9a922aed7725fa7b505b3",
+    "sbomPerimetre" : "JAR : dependances Maven d'execution uniquement, hors systeme de l'image"
+  },
+  "signature" : "78c9d6de56933a12cb7de66011260df408db246faf8c9179af7b13edfde82411"
+}

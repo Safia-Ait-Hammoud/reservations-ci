@@ -1,0 +1,141 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< ma.uca.code212:reservations >---------------------
+[INFO] Building reservations 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ reservations ---
+[INFO] argLine set to -javaagent:C:\\Users\\AYMANE\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\AYMANE\\Desktop\\reservations-ci\\repo\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ reservations ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ reservations ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ reservations ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ reservations ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ reservations ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (pact-provider) @ reservations ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [demo.pact.sans.commit] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Running ma.uca.code212.ContratFournisseurTest
+
+Verifying a pact between plateforme-projets and fournisseur-build
+  [Using File target\pacts\plateforme-projets-fournisseur-build.json]
+  Given le build 42 a reussi
+  une demande du resultat du build 42
+
+  Test Name: ma.uca.code212.ContratConsommateurTest.litLeResultatDuBuild(MockServer)
+
+  Comments:
+
+    returns a response which
+      has status code 200 (OK)
+      has a matching body (FAILED)
+
+Failures:
+
+1) Verifying a pact between plateforme-projets and fournisseur-build - une demande du resultat du build 42 has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: commit
+
+        {
+          "buildNumber": 42,
+          "commit": "2222222222222222222222222222222222222222",
+          "passed": true
+        }
+
+
+
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 14.20 s <<< FAILURE! -- in ma.uca.code212.ContratFournisseurTest
+[ERROR] ma.uca.code212.ContratFournisseurTest.verifieLeContrat(PactVerificationContext)[1] -- Time elapsed: 4.022 s <<< FAILURE!
+java.lang.AssertionError: 
+plateforme-projets - Upon une demande du resultat du build 42 
+Failures:
+
+1) Verifying a pact between plateforme-projets and fournisseur-build - une demande du resultat du build 42 has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: commit
+
+        {
+          "buildNumber": 42,
+          "commit": "2222222222222222222222222222222222222222",
+          "passed": true
+        }
+
+
+
+	at au.com.dius.pact.provider.junit5.PactVerificationContext.verifyInteraction(PactVerificationContext.kt:75)
+	at ma.uca.code212.ContratFournisseurTest.verifieLeContrat(ContratFournisseurTest.java:46)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ContratFournisseurTest.verifieLeContrat:46 plateforme-projets - Upon une demande du resultat du build 42 
+Failures:
+
+1) Verifying a pact between plateforme-projets and fournisseur-build - une demande du resultat du build 42 has a matching body
+
+    1.1) body: $ Actual map is missing the following keys: commit
+
+        {
+          "buildNumber": 42,
+          "commit": "2222222222222222222222222222222222222222",
+          "passed": true
+        }
+
+
+
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  38.992 s
+[INFO] Finished at: 2026-12-30T20:45:02+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (pact-provider) on project reservations: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\AYMANE\Desktop\reservations-ci\repo\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
