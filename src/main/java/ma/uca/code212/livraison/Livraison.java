@@ -25,14 +25,7 @@ public final class Livraison {
             System.err.println("Usage : Livraison <action> <auto|docker|sans-docker> <commit> <build>");
             System.exit(2);
         }
-        String mode = args[1];
-        if (mode.equals("auto")) mode = RegistreDocker.disponible() ? "docker" : "sans-docker";
-        Registre registre = switch (mode) {
-            case "docker" -> new RegistreDocker(System.getenv().getOrDefault("REGISTRE", "localhost:5000"));
-            case "sans-docker" -> new RegistreSimule(SORTIE.resolve("registre-simule"),
-                    CIBLE.resolve("reservations-1.0.0.jar"));
-            default -> throw new IllegalArgumentException("Mode inconnu : " + args[1]);
-        };
+        Registre registre = registre(args[1]);
         String commit = args[2];
         int build = Integer.parseInt(args[3]);
         byte[] cle = cle();
@@ -53,6 +46,30 @@ public final class Livraison {
             System.out.println("[livraison] Promotion bloquee.");
             System.exit(1);
         }
+    }
+
+    /** État conservé entre deux builds, hors du dossier target. */
+    static Path etat() {
+        String env = System.getenv("CODE212_ETAT");
+        return env != null && !env.isBlank() ? Path.of(env)
+                : Path.of(System.getProperty("user.home"), ".code212", "etat");
+    }
+
+    static Registre registre(String choix) throws IOException {
+        String mode = choix.equals("auto") ? (RegistreDocker.disponible() ? "docker" : "sans-docker") : choix;
+        return switch (mode) {
+            case "docker" -> new RegistreDocker(System.getenv().getOrDefault("REGISTRE", "localhost:5000"));
+            case "sans-docker" -> new RegistreSimule(etat().resolve("registre-simule"),
+                    CIBLE.resolve("reservations-1.0.0.jar"));
+            default -> throw new IllegalArgumentException("Mode inconnu : " + choix);
+        };
+    }
+
+    static Provenance provenanceValidee(Registre registre, String commit, int build) throws IOException {
+        byte[] cle = cle();
+        var p = Provenance.lire(MANIFESTE, cle);
+        verifier(registre, commit, build, p.digest(), cle);
+        return p;
     }
 
     static Provenance publier(Registre registre, String commit, int build, byte[] cle) throws IOException {

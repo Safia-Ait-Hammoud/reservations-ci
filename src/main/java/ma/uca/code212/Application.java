@@ -21,6 +21,9 @@ public final class Application {
         String hote = System.getenv().getOrDefault("APP_HOST", "127.0.0.1");
         var serveur = HttpServer.create(new InetSocketAddress(hote, port), 0);
         serveur.createContext("/health", exchange -> repondre(exchange, "/health", "ok\n"));
+        // Identité de la version lancée, renseignée par l'outil de recette.
+        String version = System.getenv().getOrDefault("APP_DIGEST", "inconnue");
+        serveur.createContext("/version", exchange -> repondre(exchange, "/version", version + "\n"));
         serveur.createContext("/materiels", exchange -> {
             var catalogue = service.catalogue().entrySet().stream()
                 .sorted(java.util.Map.Entry.comparingByKey())

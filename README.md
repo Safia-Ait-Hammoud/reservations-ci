@@ -1,4 +1,4 @@
-# Code 212 Projets · Chantiers 01 à 03
+# Code 212 Projets · Chantiers 01 à 04
 
 Suivi des versions soumises au Centre Code 212. Ce travail part de la branche `chantier-01`
 du dépôt `reservations-ci`. Le code de réservation d'origine est conservé et fournit `/health`.
@@ -15,7 +15,7 @@ Par défaut, `auto` choisit `docker` si Docker répond et `sans-docker` sinon.
 | | `sans-docker` | `docker` |
 |---|---|---|
 | Base de test | PostgreSQL 16 embarqué (zonky), processus local jetable | PostgreSQL 16 via Testcontainers |
-| Image et registre | **Simulation** : descripteur JSON du JAR dans `target/livraison/registre-simule` | Image construite avec le `Dockerfile`, publiée dans un registre OCI |
+| Image et registre | **Simulation** : descripteur JSON et copie du JAR dans `~/.code212/etat/registre-simule` | Image construite avec le `Dockerfile`, publiée dans un registre OCI |
 
 Le mode `docker` est écrit mais n'a pas encore été exécuté. Choisissez-le explicitement pour
 garantir qu'un build ne bascule pas en simulation.
@@ -71,6 +71,27 @@ En mode `docker`, remplacez `sans-docker` par `docker` dans ces commandes.
 Si aucun registre ne répond sur `localhost:5000`, l'outil démarre un conteneur `registry:2`
 nommé `registre-code212`. Un autre registre HTTP sans authentification se règle avec la variable `REGISTRE`.
 
+## Chantier 04 · Déploiement et retour arrière (sans cluster)
+
+Kubernetes et Argo CD ne sont pas utilisés. `Recette.java` applique localement l'état décrit dans Git.
+
+- `deploiement/recette/` contient les modèles de manifestes : image désignée par digest et sondes `/health`.
+- L'état voulu vit dans un dépôt Git local séparé, `~/.code212/etat/gitops-<mode>`.
+  La variable `CODE212_ETAT` change l'emplacement de `~/.code212/etat`.
+- Au premier passage, une version initiale est publiée à partir du même build pour disposer d'un point de retour.
+  Les passages suivants repartent de la version réellement en place.
+- Le nouveau digest est commité sur une branche `proposition-bN`. Elle n'est fusionnée dans `main`
+  qu'après contrôle de la provenance et essai de démarrage.
+- L'outil lance ensuite la version de `main` sur le port 8095 (`RECETTE_PORT`), vérifie `/health`
+  et le digest observé (`/version`, et `docker inspect` en mode Docker), puis l'arrête.
+- `deployer-puis-restaurer` annule le changement avec `git revert` et refait les mêmes contrôles.
+
+```sh
+java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Recette deployer-puis-restaurer auto SHA 1
+```
+
+Les diffs, l'historique et `evenements.csv` sont écrits dans `target/recette/`.
+
 ## Jenkins
 
 Plugins : Pipeline, Git, JUnit. Créez un job **Pipeline** avec « Pipeline script from SCM ».
@@ -79,9 +100,10 @@ Le premier lancement enregistre les paramètres. Utilisez ensuite « Build with 
 1. `migration-cassee` puis `normal` (chantier 01)
 2. `pact-sans-commit` puis `normal` (chantier 02)
 3. `image-differente` puis `normal` (chantier 03)
+4. `normal` puis `retour-arriere` (chantier 04)
 
 L'étape `Promotion` ne s'exécute que si tous les contrôles précédents ont réussi.
-Les chantiers 04 et suivants peuvent s'y brancher en lisant `target/livraison/provenance.json`.
+Les chantiers suivants peuvent s'ajouter après `Recette locale`.
 
 ## Traces
 

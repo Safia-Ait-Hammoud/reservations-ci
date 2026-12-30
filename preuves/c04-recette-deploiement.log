@@ -1,0 +1,25 @@
+[recette] Mode : recette locale sans cluster (SIMULATION-SANS-DOCKER)
+[livraison] ACCEPTE : sha256:00ec54967fed0bd39cbf1cb72aaf760f536ba0d804f56d3ebf32052663da4f9a correspond au commit 4829772d4574f88665f5965778b9f616dc6353b1 et au build 2
+[recette] Etat actuel : revision 5c09e55b7034c70e1a9bdd085b6cb8dde5056288, digest sha256:9cb7d96573ca8930abe45914dad2c5a96b92754dfa1561643042f8b7d473c543
+[recette] Changement prepare sur la branche proposition-b2 :
+diff --git a/recette/deployment.yaml b/recette/deployment.yaml
+index 93d6323..6980fc5 100644
+--- a/recette/deployment.yaml
++++ b/recette/deployment.yaml
+@@ -17,7 +17,7 @@ spec:
+     spec:
+       containers:
+         - name: app
+-          image: registre-simule/code212-projets@sha256:9cb7d96573ca8930abe45914dad2c5a96b92754dfa1561643042f8b7d473c543
++          image: registre-simule/code212-projets@sha256:00ec54967fed0bd39cbf1cb72aaf760f536ba0d804f56d3ebf32052663da4f9a
+           ports:
+             - containerPort: 8080
+           readinessProbe:
+[recette] Verification prealable reussie : digest et /health conformes.
+[recette] Changement integre dans main : 5c09e55b -> a4285053
+[recette] SYNCHRONISE revision a42850534d2b088442882530a2d5b86a9a7c7d79 | /health 200 ok sur le port 8095 | digest observe sha256:00ec54967fed0bd39cbf1cb72aaf760f536ba0d804f56d3ebf32052663da4f9a
+[recette] Historique GitOps :
+a428505 Promouvoir le build 2 du commit 4829772d4574
+5c09e55 Revert "Promouvoir le build 1 du commit 4829772d4574"
+cea0e9c Promouvoir le build 1 du commit 4829772d4574
+f1877d9 Version initiale de la recette
