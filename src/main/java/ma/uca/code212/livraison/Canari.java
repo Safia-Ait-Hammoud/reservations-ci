@@ -69,7 +69,10 @@ public final class Canari {
                         + stable.digestObserve());
             }
         }
-        if (!decision.acceptee()) System.exit(1);
+        if (!decision.acceptee()) {
+            Evenements.noter(p, "", "CANDIDATE_INTERROMPUE");
+            System.exit(1);
+        }
     }
 
     /** Envoie des requêtes jusqu'à l'échéance commune. */

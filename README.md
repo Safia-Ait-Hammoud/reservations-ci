@@ -1,4 +1,4 @@
-# Code 212 Projets · Chantiers 01 à 05
+# Code 212 Projets · Chantiers 01 à 06
 
 Suivi des versions soumises au Centre Code 212. Ce travail part de la branche `chantier-01`
 du dépôt `reservations-ci`. Le code de réservation d'origine est conservé et fournit `/health`.
@@ -115,6 +115,10 @@ java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Canari sain auto
 java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Canari degrade auto SHA 1
 ```
 
+## Chantier 06 · Délai et fréquence de livraison
+
+Les scripts de calcul, les données et les résultats sont décrits dans [`mesures/README.md`](mesures/README.md).
+
 ## Jenkins
 
 Plugins : Pipeline, Git, JUnit. Créez un job **Pipeline** avec « Pipeline script from SCM ».
@@ -127,7 +131,6 @@ Le premier lancement enregistre les paramètres. Utilisez ensuite « Build with 
 5. `normal` puis `version-degradee` (chantier 05)
 
 L'étape `Promotion` ne s'exécute que si tous les contrôles précédents ont réussi.
-Les chantiers suivants peuvent s'ajouter après `Recette locale`.
 
 ## Traces
 

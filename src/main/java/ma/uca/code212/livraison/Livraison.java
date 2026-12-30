@@ -32,7 +32,10 @@ public final class Livraison {
         System.out.println("[livraison] Mode : " + registre.mode());
         try {
             switch (args[0]) {
-                case "publier" -> publier(registre, commit, build, cle);
+                case "publier" -> {
+                    Evenements.noterCommit(commit, build, registre.mode());
+                    Evenements.noter(publier(registre, commit, build, cle), "", "BUILD_REUSSI");
+                }
                 case "verifier" -> verifier(registre, commit, build, Provenance.lire(MANIFESTE, cle).digest(), cle);
                 case "verifier-autre-image" -> {
                     String autre = registre.publier(commit, "autre-" + build);

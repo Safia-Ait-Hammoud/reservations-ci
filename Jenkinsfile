@@ -39,6 +39,13 @@ pipeline {
                 always {
                     junit 'target/surefire-reports/TEST-*.xml'
                 }
+                failure {
+                    script {
+                        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                            lancer("java -cp target/classes ma.uca.code212.livraison.Evenements BUILD_ECHEC ${env.GIT_COMMIT} ${env.BUILD_NUMBER}")
+                        }
+                    }
+                }
             }
         }
 
@@ -131,6 +138,16 @@ pipeline {
                 always {
                     archiveArtifacts artifacts: 'target/recette/*', allowEmptyArchive: true
                 }
+            }
+        }
+
+        stage('Mesures de livraison') {
+            steps {
+                script {
+                    // Période : les 7 derniers jours UTC, jour courant inclus. Le rapport affiche les bornes.
+                    lancer('java mesures/Mesures.java livraison target/recette/evenements.csv 7j target/mesures/rapport.md')
+                }
+                archiveArtifacts artifacts: 'target/mesures/rapport.md'
             }
         }
     }

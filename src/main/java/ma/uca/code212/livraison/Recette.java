@@ -3,8 +3,6 @@ package ma.uca.code212.livraison;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.time.Instant;
 import java.util.Map;
 
 /**
@@ -69,8 +67,13 @@ public final class Recette {
         });
         String apres = depot.revision("main");
         log("Changement integre dans main : " + avant.substring(0, 8) + " -> " + apres.substring(0, 8));
-        synchroniser(depot, registre, port, p.digest());
-        evenement(p, apres, "DEPLOYE");
+        try {
+            synchroniser(depot, registre, port, p.digest());
+        } catch (IOException e) {
+            Evenements.noter(p, apres, "DEPLOIEMENT_ECHEC");
+            throw e;
+        }
+        Evenements.noter(p, apres, "DEPLOYE");
 
         if (restaurer) {
             depot.annulerDernierChangement();
@@ -79,8 +82,9 @@ public final class Recette {
             Files.writeString(SORTIE.resolve("retour.diff"), diffRetour + "\n");
             log("Retour arriere dans Git :\n" + diffRetour);
             synchroniser(depot, registre, port, digestAvant);
-            evenement(p, retour, "RESTAURE");
+            Evenements.noter(p, retour, "RESTAURE");
         }
+        Evenements.exporter(SORTIE.resolve("evenements.csv"));
         String historique = depot.historique();
         Files.writeString(SORTIE.resolve("historique.txt"), historique + "\n");
         log("Historique GitOps :\n" + historique);
@@ -110,18 +114,6 @@ public final class Recette {
             log("SYNCHRONISE revision " + depot.revision("main") + " | /health 200 ok sur le port " + port
                     + " | digest observe " + observe);
         }
-    }
-
-    private static void evenement(Provenance p, String revisionGitOps, String type) throws IOException {
-        Path f = Livraison.etat().resolve("evenements.csv");
-        Files.createDirectories(f.getParent());
-        if (!Files.exists(f)) {
-            Files.writeString(f, "horodatage,revision,commit,build,digest,revision_gitops,evenement,mode\n");
-        }
-        Files.writeString(f, String.join(",", Instant.now().toString(), "b" + p.buildNumber(), p.commit(),
-                String.valueOf(p.buildNumber()), p.digest(), revisionGitOps, type, p.mode()) + "\n",
-                StandardOpenOption.APPEND);
-        Files.copy(f, SORTIE.resolve("evenements.csv"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 
     private static void log(String message) {
