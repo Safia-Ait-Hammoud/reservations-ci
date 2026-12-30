@@ -1,1 +1,0 @@
-CREATE TABLEAU x;

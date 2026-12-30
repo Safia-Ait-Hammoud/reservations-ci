@@ -1,0 +1,118 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< ma.uca.code212:reservations >---------------------
+[INFO] Building reservations 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ reservations ---
+[INFO] Deleting C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ reservations ---
+[INFO] argLine set to -javaagent:C:\\Users\\AYMANE\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\AYMANE\\AppData\\Local\\Temp\\c212-c1\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ reservations ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ reservations ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 8 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ reservations ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ reservations ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ reservations ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [demo.migration.cassee], [infra] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ma.uca.code212.DepotSoumissionsTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[infra] PostgreSQL ephemere embarque, sans Docker (port 55900)
+déc. 30, 2026 8:37:19 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55900/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:37:19 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory allAppliedMigrations
+INFOS: Schema history table "public"."flyway_schema_history" does not exist yet
+déc. 30, 2026 8:37:19 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 2 migrations (execution time 00:00.291s)
+déc. 30, 2026 8:37:19 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory create
+INFOS: Creating Schema History table "public"."flyway_schema_history" ...
+déc. 30, 2026 8:37:20 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": << Empty Schema >>
+déc. 30, 2026 8:37:20 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "1 - soumissions"
+déc. 30, 2026 8:37:20 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "2 - contraintes soumission"
+déc. 30, 2026 8:37:20 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFOS: Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.053s)
+déc. 30, 2026 8:37:20 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55900/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:37:20 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 2 migrations (execution time 00:00.029s)
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFOS: Schema "public" is up to date. No migration necessary.
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55900/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 2 migrations (execution time 00:00.027s)
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFOS: Schema "public" is up to date. No migration necessary.
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55900/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:37:21 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 2 migrations (execution time 00:00.027s)
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFOS: Schema "public" is up to date. No migration necessary.
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55900/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 2 migrations (execution time 00:00.024s)
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFOS: Schema "public" is up to date. No migration necessary.
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55900/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 2 migrations (execution time 00:00.024s)
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:37:22 PM org.flywaydb.core.internal.command.DbMigrate logSummary
+INFOS: Schema "public" is up to date. No migration necessary.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 41.97 s -- in ma.uca.code212.DepotSoumissionsTest
+[INFO] Running ma.uca.code212.ServiceReservationsTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.213 s -- in ma.uca.code212.ServiceReservationsTest
+[INFO] Running ma.uca.code212.SoumissionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in ma.uca.code212.SoumissionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ reservations ---
+[INFO] Building jar: C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\reservations-1.0.0.jar
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ reservations ---
+[INFO] Loading execution data file C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\jacoco.exec
+[INFO] Analyzed bundle 'reservations' with 8 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:07 min
+[INFO] Finished at: 2026-12-30T20:37:28+01:00
+[INFO] ------------------------------------------------------------------------

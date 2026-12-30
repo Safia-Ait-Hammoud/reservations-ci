@@ -1,26 +1,36 @@
-# Réservation de matériel · Code 212
+# Code 212 Projets · Chantier 01
 
-Service Java 17 pour un catalogue de matériel et la réservation de créneaux. Le domaine gère les réservations, les conflits horaires et les annulations en mémoire. Le serveur HTTP de démonstration expose trois routes GET et écoute uniquement sur la machine locale. Les opérations métier de création et d’annulation sont couvertes par les tests et restent dans le service Java.
+Persistance PostgreSQL des soumissions. Le code de réservation d'origine est conservé et fournit `/health`.
 
-## Démarrage local
+Cycle de vie (`Soumission.java`) : `VERIFYING` → `TO_FIX` ou `VERIFIED` → `DEPLOYING` → `READY` ou `DEPLOY_FAILED`.
+Le Product Label n'est attribuable qu'à une soumission `READY`.
 
-Avec un JDK 17+, Maven 3.9+ et accès à Maven Central ou au miroir de l’établissement pour le premier build :
+## Contenu
+
+- `V1__soumissions.sql` crée la table avec l'unicité projet/révision.
+- `V2__contraintes_soumission.sql` contrôle les statuts, le format du SHA et du digest, et le label.
+- `DepotSoumissions` enregistre le SHA, le statut, le build et le digest.
+- `DepotSoumissionsTest` vérifie notamment le rejet d'un autre SHA et la répétition du même résultat.
+
+## Lancer les tests
+
+Prérequis : JDK 17 ou plus et Maven 3.9.
 
 ```sh
 mvn -B clean verify
-java -jar target/reservations-1.0.0.jar 8080
 ```
 
-Depuis un second terminal :
+Par défaut (`-Dinfra=auto`), les tests utilisent Testcontainers si Docker répond.
+Sinon ils démarrent un PostgreSQL 16 embarqué et jetable (Windows et Linux amd64).
+`-Dinfra=docker` ou `-Dinfra=sans-docker` impose un mode. Le mode utilisé est affiché dans la sortie.
 
-```sh
-curl -fsS http://127.0.0.1:8080/health
-curl -fsS http://127.0.0.1:8080/materiels
-curl -fsS http://127.0.0.1:8080/reservations
-```
-
-La première commande renvoie `ok`. Le catalogue contient trois matériels et une réservation de démonstration apparaît dans la liste. Arrêtez le serveur avec Ctrl+C.
+Échec volontaire : `mvn -B clean verify -Ddemo.migration.cassee=true` charge
+`src/test/resources/db/demo-cassee/V3__migration_defectueuse.sql`.
 
 ## Jenkins
 
-Versionnez le contenu de cette archive à la racine d’un dépôt Git. Utilisez un agent Linux disposant de Git, du JDK 17+ et de Maven dans le PATH. Si plusieurs agents ont des configurations différentes, remplacez `agent any` par un bloc `agent { label 'LABEL_DU_LABO' }`. Créez un job Pipeline avec **Pipeline script from SCM**, sélectionnez Git et indiquez `Jenkinsfile` comme chemin du script. Le pipeline initial récupère les sources et lance Maven. Les TP indiquent les étapes à ajouter au fil des séances.
+Créez un job **Pipeline** avec « Pipeline script from SCM » (plugins Pipeline, Git et JUnit).
+Après un premier lancement, utilisez « Build with Parameters » : `migration-cassee` puis `normal`.
+L'étape `Livraison` ne s'exécute que si les tests réussissent.
+
+`preuves/` contient des journaux produits en local avec Maven, sans Docker.

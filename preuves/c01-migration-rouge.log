@@ -1,0 +1,607 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< ma.uca.code212:reservations >---------------------
+[INFO] Building reservations 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.15.2/jackson-annotations-2.15.2.jar (76 kB at 43 kB/s)
+[INFO] Downloading from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar
+[INFO] Downloaded from central: https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.15.2/jackson-core-2.15.2.jar (549 kB at 1.1 MB/s)
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ reservations ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ reservations ---
+[INFO] argLine set to -javaagent:C:\\Users\\AYMANE\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\AYMANE\\AppData\\Local\\Temp\\c212-c1\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ reservations ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ reservations ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ reservations ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ reservations ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ reservations ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [demo.migration.cassee], [infra] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ma.uca.code212.DepotSoumissionsTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[infra] PostgreSQL ephemere embarque, sans Docker (port 55806)
+déc. 30, 2026 8:36:03 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55806/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory allAppliedMigrations
+INFOS: Schema history table "public"."flyway_schema_history" does not exist yet
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 3 migrations (execution time 00:00.201s)
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory create
+INFOS: Creating Schema History table "public"."flyway_schema_history" ...
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": << Empty Schema >>
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "1 - soumissions"
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "2 - contraintes soumission"
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "3 - migration defectueuse"
+déc. 30, 2026 8:36:04 PM org.flywaydb.core.internal.command.DbMigrate applyMigrations
+GRAVE: Migration of schema "public" to version "3 - migration defectueuse" failed! Changes successfully rolled back.
+déc. 30, 2026 8:36:05 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55806/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:36:05 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 3 migrations (execution time 00:00.035s)
+déc. 30, 2026 8:36:05 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:36:05 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "3 - migration defectueuse"
+déc. 30, 2026 8:36:05 PM org.flywaydb.core.internal.command.DbMigrate applyMigrations
+GRAVE: Migration of schema "public" to version "3 - migration defectueuse" failed! Changes successfully rolled back.
+déc. 30, 2026 8:36:05 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55806/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:36:05 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 3 migrations (execution time 00:00.029s)
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "3 - migration defectueuse"
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate applyMigrations
+GRAVE: Migration of schema "public" to version "3 - migration defectueuse" failed! Changes successfully rolled back.
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55806/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 3 migrations (execution time 00:00.029s)
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "3 - migration defectueuse"
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate applyMigrations
+GRAVE: Migration of schema "public" to version "3 - migration defectueuse" failed! Changes successfully rolled back.
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55806/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 3 migrations (execution time 00:00.028s)
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "3 - migration defectueuse"
+déc. 30, 2026 8:36:06 PM org.flywaydb.core.internal.command.DbMigrate applyMigrations
+GRAVE: Migration of schema "public" to version "3 - migration defectueuse" failed! Changes successfully rolled back.
+déc. 30, 2026 8:36:07 PM org.flywaydb.core.FlywayExecutor execute
+INFOS: Database: jdbc:postgresql://localhost:55806/postgres?user=postgres (PostgreSQL 16.16)
+déc. 30, 2026 8:36:07 PM org.flywaydb.core.internal.command.DbValidate validate
+INFOS: Successfully validated 3 migrations (execution time 00:00.025s)
+déc. 30, 2026 8:36:07 PM org.flywaydb.core.internal.command.DbMigrate migrateGroup
+INFOS: Current version of schema "public": 2
+déc. 30, 2026 8:36:07 PM org.flywaydb.core.internal.command.DbMigrate doMigrateGroup
+INFOS: Migrating schema "public" to version "3 - migration defectueuse"
+déc. 30, 2026 8:36:07 PM org.flywaydb.core.internal.command.DbMigrate applyMigrations
+GRAVE: Migration of schema "public" to version "3 - migration defectueuse" failed! Changes successfully rolled back.
+[ERROR] Tests run: 6, Failures: 0, Errors: 6, Skipped: 0, Time elapsed: 63.34 s <<< FAILURE! -- in ma.uca.code212.DepotSoumissionsTest
+[ERROR] ma.uca.code212.DepotSoumissionsTest.v1EtV2SontConserveesSeparement -- Time elapsed: 5.491 s <<< ERROR!
+org.flywaydb.core.internal.exception.FlywayMigrateException: 
+Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:399)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$applyMigrations$1(DbMigrate.java:283)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.core.internal.command.DbMigrate.applyMigrations(DbMigrate.java:282)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateGroup(DbMigrate.java:255)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$migrateAll$0(DbMigrate.java:153)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:77)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.lambda$execute$0(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:105)
+	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.lock(JdbcTableSchemaHistory.java:164)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateAll(DbMigrate.java:153)
+	at org.flywaydb.core.internal.command.DbMigrate.migrate(DbMigrate.java:104)
+	at org.flywaydb.core.Flyway.lambda$migrate$1(Flyway.java:247)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:210)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at ma.uca.code212.DepotSoumissionsTest.migrer(DepotSoumissionsTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.flywaydb.core.internal.sqlscript.FlywaySqlScriptException: Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.handleException(DefaultSqlScriptExecutor.java:256)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:217)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.execute(DefaultSqlScriptExecutor.java:137)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.executeOnce(SqlMigrationExecutor.java:75)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.lambda$execute$0(SqlMigrationExecutor.java:66)
+	at org.flywaydb.core.internal.database.DefaultExecutionStrategy.execute(DefaultExecutionStrategy.java:31)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.execute(SqlMigrationExecutor.java:65)
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:391)
+	... 20 more
+Caused by: org.postgresql.util.PSQLException: ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:313)
+	at org.flywaydb.core.internal.jdbc.JdbcTemplate.executeStatement(JdbcTemplate.java:215)
+	at org.flywaydb.core.internal.sqlscript.ParsedSqlStatement.execute(ParsedSqlStatement.java:88)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:212)
+	... 26 more
+
+[ERROR] ma.uca.code212.DepotSoumissionsTest.buildDUnAutreShaEstRejete -- Time elapsed: 0.596 s <<< ERROR!
+org.flywaydb.core.internal.exception.FlywayMigrateException: 
+Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:399)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$applyMigrations$1(DbMigrate.java:283)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.core.internal.command.DbMigrate.applyMigrations(DbMigrate.java:282)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateGroup(DbMigrate.java:255)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$migrateAll$0(DbMigrate.java:153)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:77)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.lambda$execute$0(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:105)
+	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.lock(JdbcTableSchemaHistory.java:164)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateAll(DbMigrate.java:153)
+	at org.flywaydb.core.internal.command.DbMigrate.migrate(DbMigrate.java:104)
+	at org.flywaydb.core.Flyway.lambda$migrate$1(Flyway.java:247)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:210)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at ma.uca.code212.DepotSoumissionsTest.migrer(DepotSoumissionsTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.flywaydb.core.internal.sqlscript.FlywaySqlScriptException: Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.handleException(DefaultSqlScriptExecutor.java:256)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:217)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.execute(DefaultSqlScriptExecutor.java:137)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.executeOnce(SqlMigrationExecutor.java:75)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.lambda$execute$0(SqlMigrationExecutor.java:66)
+	at org.flywaydb.core.internal.database.DefaultExecutionStrategy.execute(DefaultExecutionStrategy.java:31)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.execute(SqlMigrationExecutor.java:65)
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:391)
+	... 20 more
+Caused by: org.postgresql.util.PSQLException: ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:313)
+	at org.flywaydb.core.internal.jdbc.JdbcTemplate.executeStatement(JdbcTemplate.java:215)
+	at org.flywaydb.core.internal.sqlscript.ParsedSqlStatement.execute(ParsedSqlStatement.java:88)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:212)
+	... 26 more
+
+[ERROR] ma.uca.code212.DepotSoumissionsTest.nouvelleSoumissionEstEnVerification -- Time elapsed: 0.431 s <<< ERROR!
+org.flywaydb.core.internal.exception.FlywayMigrateException: 
+Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:399)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$applyMigrations$1(DbMigrate.java:283)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.core.internal.command.DbMigrate.applyMigrations(DbMigrate.java:282)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateGroup(DbMigrate.java:255)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$migrateAll$0(DbMigrate.java:153)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:77)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.lambda$execute$0(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:105)
+	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.lock(JdbcTableSchemaHistory.java:164)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateAll(DbMigrate.java:153)
+	at org.flywaydb.core.internal.command.DbMigrate.migrate(DbMigrate.java:104)
+	at org.flywaydb.core.Flyway.lambda$migrate$1(Flyway.java:247)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:210)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at ma.uca.code212.DepotSoumissionsTest.migrer(DepotSoumissionsTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.flywaydb.core.internal.sqlscript.FlywaySqlScriptException: Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.handleException(DefaultSqlScriptExecutor.java:256)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:217)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.execute(DefaultSqlScriptExecutor.java:137)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.executeOnce(SqlMigrationExecutor.java:75)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.lambda$execute$0(SqlMigrationExecutor.java:66)
+	at org.flywaydb.core.internal.database.DefaultExecutionStrategy.execute(DefaultExecutionStrategy.java:31)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.execute(SqlMigrationExecutor.java:65)
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:391)
+	... 20 more
+Caused by: org.postgresql.util.PSQLException: ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:313)
+	at org.flywaydb.core.internal.jdbc.JdbcTemplate.executeStatement(JdbcTemplate.java:215)
+	at org.flywaydb.core.internal.sqlscript.ParsedSqlStatement.execute(ParsedSqlStatement.java:88)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:212)
+	... 26 more
+
+[ERROR] ma.uca.code212.DepotSoumissionsTest.coupleProjetRevisionEstUnique -- Time elapsed: 0.430 s <<< ERROR!
+org.flywaydb.core.internal.exception.FlywayMigrateException: 
+Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:399)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$applyMigrations$1(DbMigrate.java:283)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.core.internal.command.DbMigrate.applyMigrations(DbMigrate.java:282)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateGroup(DbMigrate.java:255)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$migrateAll$0(DbMigrate.java:153)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:77)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.lambda$execute$0(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:105)
+	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.lock(JdbcTableSchemaHistory.java:164)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateAll(DbMigrate.java:153)
+	at org.flywaydb.core.internal.command.DbMigrate.migrate(DbMigrate.java:104)
+	at org.flywaydb.core.Flyway.lambda$migrate$1(Flyway.java:247)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:210)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at ma.uca.code212.DepotSoumissionsTest.migrer(DepotSoumissionsTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.flywaydb.core.internal.sqlscript.FlywaySqlScriptException: Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.handleException(DefaultSqlScriptExecutor.java:256)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:217)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.execute(DefaultSqlScriptExecutor.java:137)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.executeOnce(SqlMigrationExecutor.java:75)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.lambda$execute$0(SqlMigrationExecutor.java:66)
+	at org.flywaydb.core.internal.database.DefaultExecutionStrategy.execute(DefaultExecutionStrategy.java:31)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.execute(SqlMigrationExecutor.java:65)
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:391)
+	... 20 more
+Caused by: org.postgresql.util.PSQLException: ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:313)
+	at org.flywaydb.core.internal.jdbc.JdbcTemplate.executeStatement(JdbcTemplate.java:215)
+	at org.flywaydb.core.internal.sqlscript.ParsedSqlStatement.execute(ParsedSqlStatement.java:88)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:212)
+	... 26 more
+
+[ERROR] ma.uca.code212.DepotSoumissionsTest.repetitionDuMemeResultatEstSansEffet -- Time elapsed: 0.374 s <<< ERROR!
+org.flywaydb.core.internal.exception.FlywayMigrateException: 
+Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:399)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$applyMigrations$1(DbMigrate.java:283)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.core.internal.command.DbMigrate.applyMigrations(DbMigrate.java:282)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateGroup(DbMigrate.java:255)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$migrateAll$0(DbMigrate.java:153)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:77)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.lambda$execute$0(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:105)
+	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.lock(JdbcTableSchemaHistory.java:164)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateAll(DbMigrate.java:153)
+	at org.flywaydb.core.internal.command.DbMigrate.migrate(DbMigrate.java:104)
+	at org.flywaydb.core.Flyway.lambda$migrate$1(Flyway.java:247)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:210)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at ma.uca.code212.DepotSoumissionsTest.migrer(DepotSoumissionsTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.flywaydb.core.internal.sqlscript.FlywaySqlScriptException: Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.handleException(DefaultSqlScriptExecutor.java:256)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:217)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.execute(DefaultSqlScriptExecutor.java:137)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.executeOnce(SqlMigrationExecutor.java:75)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.lambda$execute$0(SqlMigrationExecutor.java:66)
+	at org.flywaydb.core.internal.database.DefaultExecutionStrategy.execute(DefaultExecutionStrategy.java:31)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.execute(SqlMigrationExecutor.java:65)
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:391)
+	... 20 more
+Caused by: org.postgresql.util.PSQLException: ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:313)
+	at org.flywaydb.core.internal.jdbc.JdbcTemplate.executeStatement(JdbcTemplate.java:215)
+	at org.flywaydb.core.internal.sqlscript.ParsedSqlStatement.execute(ParsedSqlStatement.java:88)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:212)
+	... 26 more
+
+[ERROR] ma.uca.code212.DepotSoumissionsTest.digestApprouveEtLabelSontPersistes -- Time elapsed: 0.393 s <<< ERROR!
+org.flywaydb.core.internal.exception.FlywayMigrateException: 
+Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:399)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$applyMigrations$1(DbMigrate.java:283)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.core.internal.command.DbMigrate.applyMigrations(DbMigrate.java:282)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateGroup(DbMigrate.java:255)
+	at org.flywaydb.core.internal.command.DbMigrate.lambda$migrateAll$0(DbMigrate.java:153)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:77)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.lambda$execute$0(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.database.postgresql.PostgreSQLAdvisoryLockTemplate.execute(PostgreSQLAdvisoryLockTemplate.java:60)
+	at org.flywaydb.database.postgresql.PostgreSQLConnection.lock(PostgreSQLConnection.java:105)
+	at org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory.lock(JdbcTableSchemaHistory.java:164)
+	at org.flywaydb.core.internal.command.DbMigrate.migrateAll(DbMigrate.java:153)
+	at org.flywaydb.core.internal.command.DbMigrate.migrate(DbMigrate.java:104)
+	at org.flywaydb.core.Flyway.lambda$migrate$1(Flyway.java:247)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:210)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:188)
+	at ma.uca.code212.DepotSoumissionsTest.migrer(DepotSoumissionsTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.flywaydb.core.internal.sqlscript.FlywaySqlScriptException: Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.handleException(DefaultSqlScriptExecutor.java:256)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:217)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.execute(DefaultSqlScriptExecutor.java:137)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.executeOnce(SqlMigrationExecutor.java:75)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.lambda$execute$0(SqlMigrationExecutor.java:66)
+	at org.flywaydb.core.internal.database.DefaultExecutionStrategy.execute(DefaultExecutionStrategy.java:31)
+	at org.flywaydb.core.internal.resolver.sql.SqlMigrationExecutor.execute(SqlMigrationExecutor.java:65)
+	at org.flywaydb.core.internal.command.DbMigrate.doMigrateGroup(DbMigrate.java:391)
+	... 20 more
+Caused by: org.postgresql.util.PSQLException: ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2734)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:518)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:357)
+	at org.postgresql.jdbc.PgStatement.executeCachedSql(PgStatement.java:342)
+	at org.postgresql.jdbc.PgStatement.executeWithFlags(PgStatement.java:318)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:313)
+	at org.flywaydb.core.internal.jdbc.JdbcTemplate.executeStatement(JdbcTemplate.java:215)
+	at org.flywaydb.core.internal.sqlscript.ParsedSqlStatement.execute(ParsedSqlStatement.java:88)
+	at org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor.executeStatement(DefaultSqlScriptExecutor.java:212)
+	... 26 more
+
+[INFO] Running ma.uca.code212.ServiceReservationsTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.418 s -- in ma.uca.code212.ServiceReservationsTest
+[INFO] Running ma.uca.code212.SoumissionTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in ma.uca.code212.SoumissionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   DepotSoumissionsTest.migrer:40 » FlywayMigrate Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+[ERROR]   DepotSoumissionsTest.migrer:40 » FlywayMigrate Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+[ERROR]   DepotSoumissionsTest.migrer:40 » FlywayMigrate Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+[ERROR]   DepotSoumissionsTest.migrer:40 » FlywayMigrate Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+[ERROR]   DepotSoumissionsTest.migrer:40 » FlywayMigrate Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+[ERROR]   DepotSoumissionsTest.migrer:40 » FlywayMigrate Script V3__migration_defectueuse.sql failed
+-------------------------------------------
+SQL State  : 42601
+Error Code : 0
+Message    : ERREUR: erreur de syntaxe sur ou près de « TABLEAU »
+  Position : 103
+Location   : db/demo-cassee/V3__migration_defectueuse.sql (C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\test-classes\db\demo-cassee\V3__migration_defectueuse.sql)
+Line       : 2
+Statement  : Run Flyway with -X option to see the actual statement causing the problem
+
+[INFO] 
+[ERROR] Tests run: 22, Failures: 0, Errors: 6, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:12 min
+[INFO] Finished at: 2026-12-30T20:36:11+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project reservations: 
+[ERROR] 
+[ERROR] See C:\Users\AYMANE\AppData\Local\Temp\c212-c1\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
