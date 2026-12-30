@@ -21,8 +21,8 @@ pipeline {
     parameters {
         choice(name: 'INFRA', choices: ['auto', 'docker', 'sans-docker'],
                description: 'docker : Testcontainers et registre OCI. sans-docker : PostgreSQL embarque et registre simule. auto : docker si disponible.')
-        choice(name: 'SCENARIO', choices: ['normal', 'migration-cassee', 'pact-sans-commit', 'image-differente', 'retour-arriere'],
-               description: 'Scenario de demonstration. migration-cassee, pact-sans-commit et image-differente doivent echouer.')
+        choice(name: 'SCENARIO', choices: ['normal', 'migration-cassee', 'pact-sans-commit', 'image-differente', 'retour-arriere', 'version-degradee'],
+               description: 'Scenario de demonstration. Seuls normal et retour-arriere doivent reussir.')
         // Jenkins transmet automatiquement ce paramètre comme variable d'environnement REGISTRE.
         string(name: 'REGISTRE', defaultValue: 'localhost:5000', description: 'Registre OCI (mode docker)')
     }
@@ -103,6 +103,20 @@ pipeline {
         stage('Promotion') {
             steps {
                 echo "PROMOTION AUTORISEE pour le commit ${env.GIT_COMMIT}, build ${env.BUILD_NUMBER}."
+            }
+        }
+
+        stage('Analyse de la version candidate') {
+            steps {
+                script {
+                    def variante = params.SCENARIO == 'version-degradee' ? 'degrade' : 'sain'
+                    lancer("java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Canari ${variante} ${params.INFRA} ${env.GIT_COMMIT} ${env.BUILD_NUMBER}")
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'target/canari/*', allowEmptyArchive: true
+                }
             }
         }
 

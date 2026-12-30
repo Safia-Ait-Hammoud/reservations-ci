@@ -1,0 +1,9 @@
+[canari] SIMULATION de deploiement progressif, sans cluster (SIMULATION-SANS-DOCKER)
+[livraison] ACCEPTE : sha256:f6785eeee53dc2fb0138f377c0c5b12b523409135ef504a8ae2075d0d3a39ae4 correspond au commit 2a9a164246f4a5448ae7bf6fe346683b11d9096b et au build 2
+[canari] Reference : sha256:e4f55d19fbf3f0ccdc4ddac0726651c488a45d7ae06160fd4abad512e3535ffd
+[canari] Candidate : sha256:f6785eeee53dc2fb0138f377c0c5b12b523409135ef504a8ae2075d0d3a39ae4
+[canari] Regle : p95 de /materiels <= 250 ms, erreurs <= 5 %, observation 8 s, minimum 50 requetes
+[canari] Meme charge des deux cotes : 6 clients, pause de 100 ms entre requetes
+[canari] reference : 420 requetes, 0 erreurs, moyenne 3.8 ms, p95 7.3 ms
+[canari] candidate : 418 requetes, 0 erreurs, moyenne 3.7 ms, p95 7.2 ms
+[canari] DECISION : ACCEPTEE (p95 7 ms <= seuil 250 ms)

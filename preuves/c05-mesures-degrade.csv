@@ -1,0 +1,3 @@
+variante,version,requetes,erreurs,moyenne_ms,p95_ms,seuil_p95_ms,duree_s,minimum_requetes,decision
+degrade,reference,432,0,3.4,5.5,250,8,50,
+degrade,candidate,96,0,405.8,417.0,250,8,50,INTERROMPUE

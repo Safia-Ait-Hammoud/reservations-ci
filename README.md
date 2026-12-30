@@ -1,4 +1,4 @@
-# Code 212 Projets · Chantiers 01 à 04
+# Code 212 Projets · Chantiers 01 à 05
 
 Suivi des versions soumises au Centre Code 212. Ce travail part de la branche `chantier-01`
 du dépôt `reservations-ci`. Le code de réservation d'origine est conservé et fournit `/health`.
@@ -92,6 +92,29 @@ java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Recette deployer
 
 Les diffs, l'historique et `evenements.csv` sont écrits dans `target/recette/`.
 
+## Chantier 05 · Arrêt d'une version dégradée (simulation sans cluster)
+
+Argo Rollouts et Prometheus ne sont pas utilisés. `Canari.java` simule la décision d'un déploiement progressif
+en comparant deux instances locales : la version en recette et la candidate.
+
+| Paramètre | Valeur |
+|---|---|
+| Métrique | 95e centile (p95) du temps de réponse de `GET /materiels` |
+| Seuil | 250 ms, et au plus 5 % d'erreurs |
+| Observation | 8 secondes, après 10 requêtes de préchauffage |
+| Échantillon minimal | 50 requêtes |
+| Charge | 6 clients par instance, 100 ms de pause entre deux requêtes |
+| Variante dégradée | `APP_LATENCE_MS=400` ajoute 400 ms à chaque réponse |
+
+La règle se trouve dans `Canari.REGLE`. Si la candidate est refusée, elle est arrêtée,
+la disponibilité de la référence est vérifiée et l'étape `Recette locale` n'a pas lieu.
+Les mesures sont écrites dans `target/canari/`.
+
+```sh
+java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Canari sain auto SHA 1
+java -cp target/reservations-1.0.0.jar ma.uca.code212.livraison.Canari degrade auto SHA 1
+```
+
 ## Jenkins
 
 Plugins : Pipeline, Git, JUnit. Créez un job **Pipeline** avec « Pipeline script from SCM ».
@@ -101,6 +124,7 @@ Le premier lancement enregistre les paramètres. Utilisez ensuite « Build with 
 2. `pact-sans-commit` puis `normal` (chantier 02)
 3. `image-differente` puis `normal` (chantier 03)
 4. `normal` puis `retour-arriere` (chantier 04)
+5. `normal` puis `version-degradee` (chantier 05)
 
 L'étape `Promotion` ne s'exécute que si tous les contrôles précédents ont réussi.
 Les chantiers suivants peuvent s'ajouter après `Recette locale`.

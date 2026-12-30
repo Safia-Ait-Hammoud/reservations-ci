@@ -24,7 +24,16 @@ public final class Application {
         // Identité de la version lancée, renseignée par l'outil de recette.
         String version = System.getenv().getOrDefault("APP_DIGEST", "inconnue");
         serveur.createContext("/version", exchange -> repondre(exchange, "/version", version + "\n"));
+        // Variante de démonstration du chantier 05 : ralentit les réponses de /materiels.
+        long latence = Long.parseLong(System.getenv().getOrDefault("APP_LATENCE_MS", "0"));
         serveur.createContext("/materiels", exchange -> {
+            if (latence > 0) {
+                try {
+                    Thread.sleep(latence);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
             var catalogue = service.catalogue().entrySet().stream()
                 .sorted(java.util.Map.Entry.comparingByKey())
                 .map(entree -> entree.getKey() + " " + entree.getValue())
@@ -37,6 +46,7 @@ public final class Application {
                 .collect(Collectors.joining("\n", "", "\n"));
             repondre(exchange, "/reservations", liste);
         });
+        serveur.setExecutor(java.util.concurrent.Executors.newFixedThreadPool(16));
         serveur.start();
         System.out.println("Code 212 : http://127.0.0.1:" + serveur.getAddress().getPort());
     }
